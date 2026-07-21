@@ -155,6 +155,8 @@ export const useGameStore = defineStore('game', {
 
     d01SceneIndex: 0,
 
+    d01ResultSceneIndex: 0,
+
     selectedD01ChoiceId: null as D01ChoiceId | null,
 
     monthlyEvaluationResult: null as MonthlyEvaluationResult | null,
@@ -170,6 +172,7 @@ export const useGameStore = defineStore('game', {
       d01ResultConfirmed: false,
       monthlyEvaluationCompleted: false,
       monthlyResultConfirmed: false,
+      d01ResultDialogueCompleted: false,
     },
   }),
 
@@ -182,6 +185,17 @@ export const useGameStore = defineStore('game', {
 
     currentD01Line: state => {
       return d01IntroLines[state.d01SceneIndex] ?? null
+    },
+
+    currentD01ResultLine: state => {
+      const choice = d01Choices.find(
+        item => item.id === state.selectedD01ChoiceId,
+      )
+
+      return (
+        choice?.resultLines[state.d01ResultSceneIndex]
+        ?? null
+      )
     },
 
     averagePerformance: state => {
@@ -260,6 +274,33 @@ export const useGameStore = defineStore('game', {
 
       this.flags.d01IntroCompleted = true
     },
+    
+    advanceD01ResultDialogue() {
+      if (
+        !this.flags.d01Completed
+        || this.flags.d01ResultDialogueCompleted
+      ) {
+        return
+      }
+
+      const choice = d01Choices.find(
+        item => item.id === this.selectedD01ChoiceId,
+      )
+
+      if (!choice) {
+        return
+      }
+
+      if (
+        this.d01ResultSceneIndex
+        < choice.resultLines.length - 1
+      ) {
+        this.d01ResultSceneIndex += 1
+        return
+      }
+
+      this.flags.d01ResultDialogueCompleted = true
+    },
 
     executeD01Choice(
       choiceId: D01ChoiceId,
@@ -322,7 +363,10 @@ export const useGameStore = defineStore('game', {
     },
 
     confirmD01Result(): boolean {
-      if (!this.flags.d01Completed) {
+      if (
+        !this.flags.d01Completed
+        || !this.flags.d01ResultDialogueCompleted
+      ) {
         return false
       }
 
@@ -609,6 +653,7 @@ export const useGameStore = defineStore('game', {
         C: 0,
         D: 0,
       }
+      this.d01ResultSceneIndex = 0
 
       this.selectedFirstPolicyId = null
       this.lastTrainingAction = null
@@ -627,6 +672,7 @@ export const useGameStore = defineStore('game', {
         d01ResultConfirmed: false,
         monthlyEvaluationCompleted: false,
         monthlyResultConfirmed: false,
+        d01ResultDialogueCompleted: false,
       }
     },
   },

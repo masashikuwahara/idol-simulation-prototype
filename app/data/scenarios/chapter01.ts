@@ -6,21 +6,53 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     speaker: 'ナレーション',
     text: '四月。まだ少し冷たい風が残る朝、あなたは事務所の会議室へ向かっていた。',
     background: '芸能事務所・廊下',
+    nextId: 'chapter01_intro_entry_01',
+  },
+
+  chapter01_intro_entry_01: {
+    id: 'chapter01_intro_entry_01',
+    speaker: 'ナレーション',
+    text: '会議室の前で足を止める。扉の向こうからは、控えめな話し声が聞こえていた。',
+    background: '芸能事務所・廊下',
+    nextId: 'chapter01_intro_entry_02',
+  },
+
+  chapter01_intro_entry_02: {
+    id: 'chapter01_intro_entry_02',
+    speaker: 'ナレーション',
+    text: '扉を開けると、企画責任者と、席に着いていた四人が一斉にこちらを振り返った。',
+    background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_02',
   },
 
   chapter01_intro_02: {
     id: 'chapter01_intro_02',
     speaker: 'ナレーション',
-    text: '今日から始まるのは、事務所にとって初めてのアイドル育成プロジェクト。',
-    background: '芸能事務所・廊下',
+    text: '机の上には、「新人アイドル育成プロジェクト」と書かれた資料が、四人分並べられている。',
+    background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_03',
   },
 
   chapter01_intro_03: {
     id: 'chapter01_intro_03',
     speaker: '企画責任者',
-    text: '来たか。今日から君には、あの四人を担当してもらう。',
+    text: 'そろったな。今日から君には、この四人を担当してもらう。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_members_01',
+  },
+
+  chapter01_intro_members_01: {
+    id: 'chapter01_intro_members_01',
+    speaker: 'ナレーション',
+    text: 'まだ互いとの距離を測りかねているのか、四人の間には少しだけ硬い空気が残っていた。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_members_02',
+  },
+
+  chapter01_intro_members_02: {
+    id: 'chapter01_intro_members_02',
+    speaker: 'ナレーション',
+    text: '背筋を伸ばして周囲へ気を配るA。資料を静かに見つめるB。穏やかな笑顔で室内を見回すC。そして、責任者の言葉を確かめるように見返しているD。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_04',
   },
@@ -28,63 +60,135 @@ export const chapter01Intro: Record<string, DialogueLine> = {
   chapter01_intro_04: {
     id: 'chapter01_intro_04',
     speaker: '企画責任者',
-    text: '活動期間は一年。その間の実績を見て、正式デビューさせるか判断する。',
+    text: '活動期間は一年。その間の実績を見て、正式デビューさせるかを判断する。継続の保証はない。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_05',
   },
 
   chapter01_intro_05: {
     id: 'chapter01_intro_05',
-    speaker: 'A',
-    text: '本日からお世話になります。まだ分からないことばかりですが、できる限り頑張ります。',
+    speaker: 'D',
+    text: '始まる前から、終わるときの話をするんですね。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_06',
   },
 
   chapter01_intro_06: {
     id: 'chapter01_intro_06',
-    speaker: 'C',
-    text: 'できる限り、ではなくて、できるところまで頑張ります。限界を先に決めるのはもったいないですから。',
+    speaker: '企画責任者',
+    text: '期待だけを話す方が不誠実だ。君たちには、一年後を自分たちで変えてもらう。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_07',
   },
 
   chapter01_intro_07: {
     id: 'chapter01_intro_07',
-    speaker: 'D',
-    text: 'それ、言い方を変えただけじゃないですか。',
+    speaker: 'C',
+    text: 'では、終了のお話は一年後に。今は、始まる方のお話を伺ってもよろしいですか？',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_08',
   },
 
   chapter01_intro_08: {
     id: 'chapter01_intro_08',
-    speaker: 'C',
-    text: '違います。少しだけ前向きになっています。',
+    speaker: 'A',
+    text: 'その前に、自己紹介をしませんか。まだ、お互いをどう呼べばいいのかも分からないので。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_09',
   },
 
   chapter01_intro_09: {
     id: 'chapter01_intro_09',
-    speaker: 'B',
-    text: '……同じ場所にいても、見えている景色は違うと思います。',
+    speaker: 'A',
+    text: 'Aです。進行や確認が必要なことがあれば、私がまとめます。皆さんが困る前に動ければと思っています。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_10',
   },
 
   chapter01_intro_10: {
     id: 'chapter01_intro_10',
-    speaker: 'A',
-    text: 'それでも、一緒に進めるようにしたいです。',
+    speaker: 'D',
+    text: 'もう、まとめ役をやるつもりなんですか。',
     background: '芸能事務所・会議室',
     nextId: 'chapter01_intro_11',
   },
 
   chapter01_intro_11: {
     id: 'chapter01_intro_11',
-    speaker: '担当マネージャー',
-    text: '性格も経験も違う四人。ここから一年間の活動が始まる。',
+    speaker: 'A',
+    text: 'そういうつもりでは……。ただ、誰かが困ってからでは遅いこともありますから。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_12',
+  },
+
+  chapter01_intro_12: {
+    id: 'chapter01_intro_12',
+    speaker: 'C',
+    text: '入室してすぐ、椅子の向きをそろえていましたものね。まとめ役としては、かなり有望です。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_13',
+  },
+
+  chapter01_intro_13: {
+    id: 'chapter01_intro_13',
+    speaker: 'A',
+    text: '……見られていたんですね。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_14',
+  },
+
+  chapter01_intro_14: {
+    id: 'chapter01_intro_14',
+    speaker: 'B',
+    text: '資料の角も、四人分そろっています。見ている方が、話すより楽なので。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_15',
+  },
+
+  chapter01_intro_15: {
+    id: 'chapter01_intro_15',
+    speaker: 'C',
+    text: 'では、Bさんは観察係ですね。私は会話係を担当いたしましょう。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_16',
+  },
+
+  chapter01_intro_16: {
+    id: 'chapter01_intro_16',
+    speaker: 'B',
+    text: '自分で話します。歌うときなら、もう少し。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_17',
+  },
+
+  chapter01_intro_17: {
+    id: 'chapter01_intro_17',
+    speaker: 'D',
+    text: '歌で話す人と、椅子をそろえる人と、勝手に係を決める人。変な四人ですね。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_18',
+  },
+
+  chapter01_intro_18: {
+    id: 'chapter01_intro_18',
+    speaker: 'C',
+    text: 'ご自分を数え忘れていますよ。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_19',
+  },
+
+  chapter01_intro_19: {
+    id: 'chapter01_intro_19',
+    speaker: 'D',
+    text: '私は普通です。できない前提で扱われなければ、それでいいです。',
+    background: '芸能事務所・会議室',
+    nextId: 'chapter01_intro_20',
+  },
+
+  chapter01_intro_20: {
+    id: 'chapter01_intro_20',
+    speaker: '企画責任者',
+    text: '見ての通り、同じ方法で全員が伸びるとは限らない。担当として、君はこの四人をどこから育てる？',
     background: '芸能事務所・会議室',
     nextId: null,
   },

@@ -2,6 +2,7 @@
 import { gameSettings } from '~/data/gameSettings'
 import {
   d01Choices,
+  d01IntroLines,
 } from '~/data/scenarios/d01'
 
 import type {
@@ -37,6 +38,13 @@ watch(selectedChoiceId, async (choiceId) => {
   })
 })
 
+const isLastIntroLine = computed(() => {
+  return (
+    gameStore.d01SceneIndex
+    === d01IntroLines.length - 1
+  )
+})
+
 const currentLine = computed(() => {
   return gameStore.currentD01Line
 })
@@ -50,6 +58,25 @@ const selectedChoice = computed(() => {
     choice => choice.id === choiceId,
   ) ?? null
 })
+
+const currentResultLine = computed(() => {
+  return gameStore.currentD01ResultLine
+})
+
+const selectedResultLines = computed(() => {
+  return selectedChoice.value?.resultLines ?? []
+})
+
+const isLastResultLine = computed(() => {
+  return (
+    gameStore.d01ResultSceneIndex
+    === selectedResultLines.value.length - 1
+  )
+})
+
+const advanceResultDialogue = () => {
+  gameStore.advanceD01ResultDialogue()
+}
 
 const advanceDialogue = () => {
   gameStore.advanceD01Dialogue()
@@ -114,8 +141,7 @@ const continueToMonthlyEvent = () => {
           @click="advanceDialogue"
         >
           {{
-            gameStore.d01SceneIndex
-              === 4
+            isLastIntroLine
               ? 'どう対応する？'
               : '次へ'
           }}
@@ -184,7 +210,66 @@ const continueToMonthlyEvent = () => {
     </section>
 
     <section
-      v-else-if="selectedChoice"
+      v-else-if="
+        gameStore.flags.d01Completed
+        && !gameStore.flags.d01ResultDialogueCompleted
+        && currentResultLine
+      "
+      :key="`result-${gameStore.d01ResultSceneIndex}`"
+      class="dialogue-scene"
+      :class="{
+        'dialogue-scene-fade':
+          currentResultLine.transition === 'fade',
+      }"
+    >
+      <div class="background-label">
+        {{ currentResultLine.background }}
+      </div>
+
+      <div class="character-area">
+        <div class="character-placeholder">
+          {{
+            currentResultLine.character === 'ALL'
+              ? 'A B C D'
+              : currentResultLine.character === 'NONE'
+                ? 'SCENE'
+                : currentResultLine.character
+          }}
+
+          <small v-if="currentResultLine.expression">
+            {{ currentResultLine.expression }}
+          </small>
+        </div>
+      </div>
+
+      <div class="dialogue-box">
+        <p class="speaker-name">
+          {{ currentResultLine.speaker }}
+        </p>
+
+        <p class="dialogue-text">
+          {{ currentResultLine.text }}
+        </p>
+
+        <button
+          type="button"
+          class="next-button"
+          @click="advanceResultDialogue"
+        >
+          {{
+            isLastResultLine
+              ? '結果を確認する'
+              : '次へ'
+          }}
+        </button>
+      </div>
+    </section>
+
+    <section
+      v-else-if="
+        selectedChoice
+        && gameStore.flags.d01ResultDialogueCompleted
+      "
       class="result-section"
     >
       <p class="result-label">
@@ -192,10 +277,6 @@ const continueToMonthlyEvent = () => {
       </p>
 
       <h3>{{ selectedChoice.label }}</h3>
-
-      <p class="result-text">
-        {{ selectedChoice.resultText }}
-      </p>
 
       <ul>
         <li
@@ -206,7 +287,10 @@ const continueToMonthlyEvent = () => {
         </li>
       </ul>
 
-      <div class="growth-point">
+      <div
+        v-if="gameSettings.showDebugEffects"
+        class="growth-point"
+      >
         現在のD成長ポイント：
         <strong>
           {{ gameStore.growthPoints.D }}
@@ -422,6 +506,58 @@ const continueToMonthlyEvent = () => {
   font-size: 13px;
   font-weight: 700;
   color: #aebbd0;
+}
+
+.result-dialogue-list {
+  display: grid;
+  gap: 10px;
+}
+
+.result-dialogue-item {
+  padding: 14px 16px;
+  background: #202938;
+  border: 1px solid #47546a;
+  border-radius: 5px;
+}
+
+.result-dialogue-narration {
+  background: #354052;
+}
+
+.result-speaker {
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #aebbd0;
+}
+
+.result-dialogue-item .result-text {
+  margin: 0;
+}
+
+.result-dialogue-narration .result-speaker {
+  color: #96a4b8;
+}
+
+.dialogue-scene-fade {
+  animation: scene-fade 400ms ease;
+}
+
+.character-placeholder small {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 760px) {
