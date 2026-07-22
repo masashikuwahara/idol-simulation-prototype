@@ -9,13 +9,25 @@ const {
   refreshSaveStatus,
 } = useGameSave()
 
+const {
+  unlockAudio,
+} = useGameAudio()
+
 const startNewGame = async () => {
+  unlockAudio()
+
   gameStore.startNewGame()
 
   await navigateTo('/game')
 }
 
 const continueGame = async () => {
+  if (!hasSaveData.value) {
+    return
+  }
+
+  unlockAudio()
+
   const loaded = loadGame()
 
   if (!loaded) {
@@ -231,36 +243,6 @@ useHead({
   color: #94a3b8;
 }
 
-.menu-button {
-  display: block;
-  width: 100%;
-  padding: 15px 24px;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  border: 0;
-  border-radius: 6px;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background-color 160ms ease;
-}
-
-.menu-button-primary {
-  color: #ffffff;
-  cursor: pointer;
-  background: #465c84;
-  box-shadow:
-    0 8px 20px rgba(70, 92, 132, 0.22);
-}
-
-.menu-button-primary:hover {
-  background: #35496d;
-  box-shadow:
-    0 12px 24px rgba(70, 92, 132, 0.3);
-  transform: translateY(-2px);
-}
-
 .menu-button-secondary {
   color: #273142;
   cursor: pointer;
@@ -273,12 +255,6 @@ useHead({
   box-shadow:
     0 8px 20px rgba(70, 92, 132, 0.15);
   transform: translateY(-2px);
-}
-
-.menu-button-disabled {
-  color: #94a3b8;
-  cursor: not-allowed;
-  background: #e2e8f0;
 }
 
 .save-information {

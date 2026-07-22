@@ -1,11 +1,26 @@
-import type { DialogueLine } from '~/types/scenario'
+import type { ScenarioMap } from '~/types/scenario'
 
-export const chapter01Intro: Record<string, DialogueLine> = {
+import {
+  createFourMemberLineup,
+} from '~/utils/sceneCharacters'
+
+export const chapter01Intro = {
   chapter01_intro: {
     id: 'chapter01_intro',
     speaker: 'ナレーション',
     text: '四月。まだ少し冷たい風が残る朝、あなたは事務所の会議室へ向かっていた。',
-    background: '芸能事務所・廊下',
+
+    background: 'bg_office_hallway_day',
+    character: 'NONE',
+    expression: 'normal',
+    characters: [],
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    sfx: ['se_footsteps'],
+    uiMode: 'narration',
+    effect: 'none',
+
     nextId: 'chapter01_intro_entry_01',
   },
 
@@ -13,7 +28,17 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     id: 'chapter01_intro_entry_01',
     speaker: 'ナレーション',
     text: '会議室の前で足を止める。扉の向こうからは、控えめな話し声が聞こえていた。',
-    background: '芸能事務所・廊下',
+
+    background: 'bg_office_hallway_day',
+    character: 'NONE',
+    expression: 'normal',
+    characters: [],
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
     nextId: 'chapter01_intro_entry_02',
   },
 
@@ -21,7 +46,18 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     id: 'chapter01_intro_entry_02',
     speaker: 'ナレーション',
     text: '扉を開けると、企画責任者と、席に着いていた四人が一斉にこちらを振り返った。',
-    background: '芸能事務所・会議室',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup(),
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    sfx: ['se_door_open'],
+    uiMode: 'narration',
+    effect: 'none',
+
     nextId: 'chapter01_intro_02',
   },
 
@@ -29,7 +65,17 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     id: 'chapter01_intro_02',
     speaker: 'ナレーション',
     text: '机の上には、「新人アイドル育成プロジェクト」と書かれた資料が、四人分並べられている。',
-    background: '芸能事務所・会議室',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup(),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
     nextId: 'chapter01_intro_03',
   },
 
@@ -37,7 +83,17 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     id: 'chapter01_intro_03',
     speaker: '企画責任者',
     text: 'そろったな。今日から君には、この四人を担当してもらう。',
-    background: '芸能事務所・会議室',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup(),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
     nextId: 'chapter01_intro_members_01',
   },
 
@@ -45,7 +101,17 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     id: 'chapter01_intro_members_01',
     speaker: 'ナレーション',
     text: 'まだ互いとの距離を測りかねているのか、四人の間には少しだけ硬い空気が残っていた。',
-    background: '芸能事務所・会議室',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup(),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
     nextId: 'chapter01_intro_members_02',
   },
 
@@ -53,7 +119,22 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     id: 'chapter01_intro_members_02',
     speaker: 'ナレーション',
     text: '背筋を伸ばして周囲へ気を配るA。資料を静かに見つめるB。穏やかな笑顔で室内を見回すC。そして、責任者の言葉を確かめるように見返しているD。',
-    background: '芸能事務所・会議室',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'normal',
+      C: 'soft',
+      D: 'defiant',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
     nextId: 'chapter01_intro_04',
   },
 
@@ -192,4 +273,5 @@ export const chapter01Intro: Record<string, DialogueLine> = {
     background: '芸能事務所・会議室',
     nextId: null,
   },
-}
+
+} satisfies ScenarioMap

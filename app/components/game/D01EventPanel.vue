@@ -105,27 +105,14 @@ const continueToMonthlyEvent = () => {
       <h2>消灯後のステップ</h2>
     </header>
 
-    <section
+    <GameDialogueScene
       v-if="
         !gameStore.flags.d01IntroCompleted
         && currentLine
       "
-      class="dialogue-scene"
+      :line="currentLine"
+      :line-key="`d01-intro-${gameStore.d01SceneIndex}`"
     >
-      <div class="background-label">
-        {{ currentLine.background }}
-      </div>
-
-      <div class="character-area">
-        <div class="character-placeholder">
-          {{
-            currentLine.speaker === 'D'
-              ? 'D'
-              : 'SCENE'
-          }}
-        </div>
-      </div>
-
       <div class="dialogue-box">
         <p class="speaker-name">
           {{ currentLine.speaker }}
@@ -147,7 +134,7 @@ const continueToMonthlyEvent = () => {
           }}
         </button>
       </div>
-    </section>
+    </GameDialogueScene>
 
     <section
       v-else-if="!gameStore.flags.d01Completed"

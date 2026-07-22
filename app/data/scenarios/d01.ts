@@ -1,123 +1,315 @@
 import type {
   D01Choice,
-  EventDialogueLine,
+  D01DialogueLine,
 } from '~/types/event'
 
-export const d01IntroLines: EventDialogueLine[] = [
+import {
+  createFourMemberLineup,
+  createSoloCharacter,
+} from '~/utils/sceneCharacters'
+
+export const d01IntroLines: D01DialogueLine[] = [
   {
     speaker: 'ナレーション',
-    text: 'プロジェクト開始から数日。4人は、最初の課題曲に向けた基礎レッスンを受けていた。',
-    background: 'レッスン室・昼',
+    text: '数日後。四人はレッスン室で、基礎的な振り入れを受けていた。',
+
+    background: 'bg_lesson_room_day',
     character: 'ALL',
-    transition: 'fade',
-  },
-  {
-    speaker: 'ダンス講師',
-    text: '八カウント目で全員止まって。もう一度、最初から確認します。',
-    background: 'レッスン室・昼',
-    character: 'ALL',
-  },
-  {
-    speaker: 'ナレーション',
-    text: 'Aは周囲を確認しながら位置をそろえ、Bは音を拾うように動く。Cも間違えるたびにすぐ立て直していた。',
-    background: 'レッスン室・昼',
-    character: 'ALL',
-  },
-  {
-    speaker: 'ナレーション',
-    text: 'その中で、Dだけが振り付けの切り替えに半拍ずつ遅れていた。',
-    background: 'レッスン室・昼',
-    character: 'D',
-    expression: 'frustrated',
-  },
-  {
-    speaker: 'ダンス講師',
-    text: 'D、急いで追いつこうとしなくていい。まずは足の位置から確認しよう。',
-    background: 'レッスン室・昼',
-    character: 'D',
     expression: 'serious',
+    transition: 'fade',
+
+    characters: [
+      {
+        id: 'A',
+        position: 'far-left',
+        expression: 'serious',
+      },
+      {
+        id: 'B',
+        position: 'left',
+        expression: 'serious',
+      },
+      {
+        id: 'C',
+        position: 'right',
+        expression: 'serious',
+      },
+      {
+        id: 'D',
+        position: 'far-right',
+        expression: 'serious',
+      },
+    ],
+
+    bgm: 'bgm_training',
+    uiMode: 'narration',
+    effect: 'none',
   },
+
+  {
+    speaker: '講師',
+    text: 'そこ、もう一度。今度は全員で合わせて。',
+
+    background: 'bg_lesson_room_day',
+    character: 'ALL',
+    expression: 'serious',
+    transition: 'none',
+
+    characters: [
+      {
+        id: 'A',
+        position: 'far-left',
+        expression: 'serious',
+      },
+      {
+        id: 'B',
+        position: 'left',
+        expression: 'serious',
+      },
+      {
+        id: 'C',
+        position: 'right',
+        expression: 'serious',
+      },
+      {
+        id: 'D',
+        position: 'far-right',
+        expression: 'frustrated',
+      },
+    ],
+
+    sfx: ['se_training_step'],
+    uiMode: 'dialogue',
+    effect: 'none',
+  },
+
   {
     speaker: 'D',
     text: '……大丈夫です。次は合わせます。',
-    background: 'レッスン室・昼',
+
+    background: 'bg_lesson_room_day',
     character: 'D',
     expression: 'defiant',
+    transition: 'none',
+
+    characters: [
+      {
+        id: 'A',
+        position: 'far-left',
+        expression: 'serious',
+      },
+      {
+        id: 'B',
+        position: 'left',
+        expression: 'serious',
+      },
+      {
+        id: 'C',
+        position: 'right',
+        expression: 'normal',
+      },
+      {
+        id: 'D',
+        position: 'far-right',
+        expression: 'defiant',
+      },
+    ],
+
+    uiMode: 'dialogue',
+    effect: 'none',
   },
+
   {
     speaker: 'ナレーション',
-    text: '音楽が再び流れる。Dは前だけを見たまま、先ほどよりも強く床を踏み込んだ。',
-    background: 'レッスン室・昼',
-    character: 'D',
-    expression: 'serious',
-  },
-  {
-    speaker: 'ナレーション',
-    text: 'やがてレッスンは終了し、4人はそれぞれ帰り支度を始めた。',
-    background: 'レッスン室・夕方',
+    text: 'レッスンが終わり、窓から差し込む光は、いつの間にか夕方の色へ変わっていた。',
+
+    background: 'bg_lesson_room_evening',
     character: 'ALL',
-  },
-  {
-    speaker: 'ナレーション',
-    text: 'その日の夜。事務所の照明も、ほとんど消えていた。',
-    background: '芸能事務所・夜',
-    character: 'NONE',
+    expression: 'normal',
     transition: 'fade',
+
+    characters: [
+      {
+        id: 'A',
+        position: 'far-left',
+        expression: 'soft',
+      },
+      {
+        id: 'B',
+        position: 'left',
+        expression: 'normal',
+      },
+      {
+        id: 'C',
+        position: 'right',
+        expression: 'soft',
+      },
+      {
+        id: 'D',
+        position: 'far-right',
+        expression: 'frustrated',
+      },
+    ],
+
+    bgm: null,
+    sfx: ['se_training_end'],
+    uiMode: 'narration',
+    effect: 'none',
   },
+
   {
     speaker: 'ナレーション',
-    text: '会議室に置き忘れた資料を取りに戻った帰り、レッスン室の前で足を止める。',
-    background: 'レッスン室前・夜',
+    text: 'それから、数時間後。',
+
     character: 'NONE',
+    expression: 'normal',
+    transition: 'fade-black',
+
+    characters: [],
+    uiMode: 'narration',
+    effect: 'none',
   },
+
   {
     speaker: 'ナレーション',
-    text: '扉の向こうから、床を擦る靴音と、小さく拍子を数える声が聞こえていた。',
-    background: 'レッスン室前・夜',
+    text: '仕事を終えて事務所へ戻ると、廊下の奥にだけ明かりが残っていた。',
+
+    background: 'bg_office_night',
     character: 'NONE',
+    expression: 'normal',
+    transition: 'fade',
+
+    characters: [],
+    bgm: 'bgm_d01_night',
+    uiMode: 'narration',
+    effect: 'none',
   },
+
+  {
+    speaker: 'ナレーション',
+    text: 'レッスン室の扉の向こうから、何度も同じ足音が聞こえてくる。',
+
+    background: 'bg_lesson_room_entrance_night',
+    character: 'NONE',
+    expression: 'normal',
+    transition: 'none',
+
+    characters: [],
+    uiMode: 'narration',
+    effect: 'none',
+  },
+
+  {
+    speaker: 'ナレーション',
+    text: '扉を開けると、Dが一人で同じ動きを繰り返していた。',
+
+    background: 'bg_lesson_room_night',
+    character: 'D',
+    expression: 'tired',
+    transition: 'fade',
+
+    characters: [
+      {
+        id: 'D',
+        position: 'center',
+        expression: 'tired',
+      },
+    ],
+
+    sfx: ['se_door_open'],
+    uiMode: 'narration',
+    effect: 'none',
+  },
+
   {
     speaker: 'D',
     text: '……七、八。違う。もう一回。',
-    background: 'レッスン室・夜',
+
+    background: 'bg_lesson_room_night',
     character: 'D',
     expression: 'tired',
-    transition: 'fade',
+    characters: createSoloCharacter('D', 'tired'),
+
+    transition: 'none',
+    bgm: 'bgm_d01_night',
+    sfx: ['se_training_step'],
+    uiMode: 'dialogue',
+    effect: 'none',
   },
+
   {
     speaker: 'ナレーション',
     text: '照明を半分だけ残したレッスン室で、Dは一人、同じ振り付けを繰り返していた。',
-    background: 'レッスン室・夜',
+
+    background: 'bg_lesson_room_night',
     character: 'D',
     expression: 'serious',
+    characters: createSoloCharacter('D', 'serious'),
+
+    transition: 'none',
+    bgm: 'bgm_d01_night',
+    uiMode: 'narration',
+    effect: 'small-zoom',
   },
+
   {
     speaker: 'ナレーション',
     text: '額には汗が浮かび、呼吸も乱れている。それでも、音楽を最初から再生しようとする。',
-    background: 'レッスン室・夜',
+
+    background: 'bg_lesson_room_night',
     character: 'D',
     expression: 'tired',
+    characters: createSoloCharacter('D', 'tired'),
+
+    transition: 'none',
+    bgm: 'bgm_d01_night',
+    uiMode: 'narration',
+    effect: 'none',
   },
+
   {
     speaker: '担当マネージャー',
     text: 'まだ練習していたのか。',
-    background: 'レッスン室・夜',
+
+    background: 'bg_lesson_room_night',
     character: 'D',
-    expression: 'surprised',
+    expression: 'normal',
+    characters: createSoloCharacter('D', 'normal'),
+
+    transition: 'none',
+    bgm: 'bgm_d01_night',
+    uiMode: 'dialogue',
+    effect: 'none',
   },
+
   {
     speaker: 'D',
     text: '……見てたんですか。別に、残れって言われたわけじゃないです。',
-    background: 'レッスン室・夜',
+
+    background: 'bg_lesson_room_night',
     character: 'D',
     expression: 'defiant',
+    characters: createSoloCharacter('D', 'defiant'),
+
+    transition: 'none',
+    bgm: 'bgm_d01_night',
+    uiMode: 'dialogue',
+    effect: 'none',
   },
+
   {
     speaker: 'D',
     text: 'あと少しで合うんです。できないまま帰る方が、気持ち悪いので。',
-    background: 'レッスン室・夜',
+
+    background: 'bg_lesson_room_night',
     character: 'D',
     expression: 'serious',
+    characters: createSoloCharacter('D', 'serious'),
+
+    transition: 'none',
+    bgm: 'bgm_d01_night',
+    uiMode: 'dialogue',
+    effect: 'none',
   },
 ]
 
