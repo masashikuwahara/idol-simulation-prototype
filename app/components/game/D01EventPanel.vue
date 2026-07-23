@@ -105,13 +105,16 @@ const continueToMonthlyEvent = () => {
       <h2>消灯後のステップ</h2>
     </header>
 
+    <!-- 1. 選択前の導入会話 -->
     <GameDialogueScene
       v-if="
         !gameStore.flags.d01IntroCompleted
         && currentLine
       "
       :line="currentLine"
-      :line-key="`d01-intro-${gameStore.d01SceneIndex}`"
+      :line-key="
+        `d01-intro-${gameStore.d01SceneIndex}`
+      "
     >
       <div class="dialogue-box">
         <p class="speaker-name">
@@ -136,8 +139,13 @@ const continueToMonthlyEvent = () => {
       </div>
     </GameDialogueScene>
 
+    <!-- 2. 選択肢 -->
     <section
-      v-else-if="!gameStore.flags.d01Completed"
+      v-else-if="
+        gameStore.flags.d01IntroCompleted
+        && !gameStore.selectedD01ChoiceId
+        && !gameStore.flags.d01Completed
+      "
       class="choice-section"
     >
       <h3>Dへどのように対応しますか？</h3>
@@ -196,39 +204,17 @@ const continueToMonthlyEvent = () => {
       </section>
     </section>
 
-    <section
+    <!-- 3. 選択後会話 -->
+    <GameDialogueScene
       v-else-if="
-        gameStore.flags.d01Completed
+        currentResultLine
         && !gameStore.flags.d01ResultDialogueCompleted
-        && currentResultLine
       "
-      :key="`result-${gameStore.d01ResultSceneIndex}`"
-      class="dialogue-scene"
-      :class="{
-        'dialogue-scene-fade':
-          currentResultLine.transition === 'fade',
-      }"
+      :line="currentResultLine"
+      :line-key="
+        `d01-result-${gameStore.selectedD01ChoiceId}-${gameStore.d01ResultSceneIndex}`
+      "
     >
-      <div class="background-label">
-        {{ currentResultLine.background }}
-      </div>
-
-      <div class="character-area">
-        <div class="character-placeholder">
-          {{
-            currentResultLine.character === 'ALL'
-              ? 'A B C D'
-              : currentResultLine.character === 'NONE'
-                ? 'SCENE'
-                : currentResultLine.character
-          }}
-
-          <small v-if="currentResultLine.expression">
-            {{ currentResultLine.expression }}
-          </small>
-        </div>
-      </div>
-
       <div class="dialogue-box">
         <p class="speaker-name">
           {{ currentResultLine.speaker }}
@@ -250,8 +236,9 @@ const continueToMonthlyEvent = () => {
           }}
         </button>
       </div>
-    </section>
+    </GameDialogueScene>
 
+    <!-- 4. イベント結果 -->
     <section
       v-else-if="
         selectedChoice
@@ -319,47 +306,6 @@ const continueToMonthlyEvent = () => {
 .event-header h2 {
   margin: 0;
   font-size: 27px;
-}
-
-.dialogue-scene {
-  position: relative;
-  min-height: 590px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(34, 44, 59, 0.35),
-      rgba(15, 23, 42, 0.9)
-    ),
-    #465466;
-}
-
-.background-label {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  padding: 7px 11px;
-  font-size: 12px;
-  background: rgba(24, 32, 44, 0.8);
-  border-radius: 4px;
-}
-
-.character-area {
-  display: grid;
-  min-height: 380px;
-  place-items: center;
-  padding: 60px 24px 20px;
-}
-
-.character-placeholder {
-  display: grid;
-  width: 175px;
-  height: 290px;
-  place-items: center;
-  font-size: 30px;
-  font-weight: 700;
-  color: #718096;
-  background: #dce5f2;
-  border-radius: 90px 90px 16px 16px;
 }
 
 .dialogue-box {

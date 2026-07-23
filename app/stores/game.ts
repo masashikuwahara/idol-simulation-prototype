@@ -276,30 +276,24 @@ export const useGameStore = defineStore('game', {
     },
     
     advanceD01ResultDialogue() {
-      if (
-        !this.flags.d01Completed
-        || this.flags.d01ResultDialogueCompleted
-      ) {
-        return
-      }
-
-      const choice = d01Choices.find(
-        item => item.id === this.selectedD01ChoiceId,
+      const selectedChoice = d01Choices.find(
+        choice => choice.id === this.selectedD01ChoiceId,
       )
 
-      if (!choice) {
+      if (!selectedChoice) {
         return
       }
 
-      if (
-        this.d01ResultSceneIndex
-        < choice.resultLines.length - 1
-      ) {
-        this.d01ResultSceneIndex += 1
+      const lastIndex =
+        selectedChoice.resultLines.length - 1
+
+      if (this.d01ResultSceneIndex >= lastIndex) {
+        this.flags.d01ResultDialogueCompleted = true
+
         return
       }
 
-      this.flags.d01ResultDialogueCompleted = true
+      this.d01ResultSceneIndex += 1
     },
 
     executeD01Choice(
