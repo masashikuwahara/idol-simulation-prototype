@@ -2,6 +2,7 @@ import type {
   ExpressionId,
   LegacyCharacterId,
   ScenePresentation,
+  BackgroundId,
 } from '~/types/presentation'
 
 export type ScenarioSpeaker =
@@ -33,6 +34,6 @@ export interface DialogueLine {
   id: string
   speaker: string
   text: string
-  background: string
+  background: BackgroundId
   nextId: string | null
 }
