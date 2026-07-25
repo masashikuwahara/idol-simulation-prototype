@@ -98,6 +98,25 @@ export const characterAccentColors: Record<
   INSTRUCTOR: '#6b7280',
 }
 
+const availableCharacterExpressions: Partial<
+  Record<
+    SceneCharacterId,
+    readonly SceneCharacter['expression'][]
+  >
+> = {
+  A: ['normal'],
+  B: ['normal'],
+  C: ['normal'],
+  D: [
+    'normal',
+    'serious',
+    'frustrated',
+    'tired',
+    'defiant',
+    'soft',
+  ],
+}
+
 export const getCharacterSpritePath = (
   character: SceneCharacter,
 ): string => {
@@ -113,9 +132,17 @@ export const getCharacterSpritePath = (
     ].join('/')
   }
 
-  // 現在はnormal立ち絵だけを用意しているため、
-  // シナリオ上の表情指定に関係なく通常立ち絵を使用する。
-  const availableExpression = 'normal'
+  const requestedExpression =
+    character.expression ?? 'normal'
+
+  const supportedExpressions =
+    availableCharacterExpressions[character.id]
+    ?? ['normal']
+
+  const availableExpression =
+    supportedExpressions.includes(requestedExpression)
+      ? requestedExpression
+      : 'normal'
 
   return [
     `/game/images/characters/${id}`,
