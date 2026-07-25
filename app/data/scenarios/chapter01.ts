@@ -142,7 +142,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_04',
     speaker: '企画責任者',
     text: '活動期間は一年。その間の実績を見て、正式デビューさせるかを判断する。継続の保証はない。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_05',
   },
 
@@ -150,7 +150,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_05',
     speaker: 'D',
     text: '始まる前から、終わるときの話をするんですね。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_06',
   },
 
@@ -158,7 +158,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_06',
     speaker: '企画責任者',
     text: '期待だけを話す方が不誠実だ。君たちには、一年後を自分たちで変えてもらう。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_07',
   },
 
@@ -166,7 +166,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_07',
     speaker: 'C',
     text: 'では、終了のお話は一年後に。今は、始まる方のお話を伺ってもよろしいですか？',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_08',
   },
 
@@ -174,7 +174,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_08',
     speaker: 'A',
     text: 'その前に、自己紹介をしませんか。まだ、お互いをどう呼べばいいのかも分からないので。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_09',
   },
 
@@ -182,7 +182,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_09',
     speaker: 'A',
     text: 'Aです。進行や確認が必要なことがあれば、私がまとめます。皆さんが困る前に動ければと思っています。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_10',
   },
 
@@ -190,7 +190,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_10',
     speaker: 'D',
     text: 'もう、まとめ役をやるつもりなんですか。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_11',
   },
 
@@ -198,7 +198,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_11',
     speaker: 'A',
     text: 'そういうつもりでは……。ただ、誰かが困ってからでは遅いこともありますから。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_12',
   },
 
@@ -206,7 +206,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_12',
     speaker: 'C',
     text: '入室してすぐ、椅子の向きをそろえていましたものね。まとめ役としては、かなり有望です。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_13',
   },
 
@@ -214,7 +214,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_13',
     speaker: 'A',
     text: '……見られていたんですね。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_14',
   },
 
@@ -222,7 +222,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_14',
     speaker: 'B',
     text: '資料の角も、四人分そろっています。見ている方が、話すより楽なので。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_15',
   },
 
@@ -230,7 +230,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_15',
     speaker: 'C',
     text: 'では、Bさんは観察係ですね。私は会話係を担当いたしましょう。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_16',
   },
 
@@ -238,7 +238,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_16',
     speaker: 'B',
     text: '自分で話します。歌うときなら、もう少し。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_17',
   },
 
@@ -246,7 +246,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_17',
     speaker: 'D',
     text: '歌で話す人と、椅子をそろえる人と、勝手に係を決める人。変な四人ですね。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_18',
   },
 
@@ -254,7 +254,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_18',
     speaker: 'C',
     text: 'ご自分を数え忘れていますよ。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_19',
   },
 
@@ -262,7 +262,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_19',
     speaker: 'D',
     text: '私は普通です。できない前提で扱われなければ、それでいいです。',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: 'chapter01_intro_20',
   },
 
@@ -270,7 +270,7 @@ export const chapter01Intro = {
     id: 'chapter01_intro_20',
     speaker: '企画責任者',
     text: '見ての通り、同じ方法で全員が伸びるとは限らない。担当として、君はこの四人をどこから育てる？',
-    background: '芸能事務所・会議室',
+    background: 'bg_meeting_room_day',
     nextId: null,
   },
 
