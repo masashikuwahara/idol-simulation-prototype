@@ -127,7 +127,7 @@ const characterImageAdjustments: Record<
     offsetY: '0%',
   },
   D: {
-    scale: 1,
+    scale: 0.93,
     offsetX: '0%',
     offsetY: '0%',
   },
