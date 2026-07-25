@@ -82,10 +82,60 @@ const isDimmed = (
 const characterStyle = (
   character: SceneCharacter,
 ) => {
+  const adjustment =
+    characterImageAdjustments[character.id]
+
+  const lineupOffsetY =
+    props.characters.length === 4
+    && character.id === 'A'
+      ? '-1.2%'
+      : adjustment.offsetY
+
   return {
     '--character-accent':
       characterAccentColors[character.id],
+    '--character-image-scale':
+      adjustment.scale,
+    '--character-image-offset-x':
+      adjustment.offsetX,
+    '--character-image-offset-y':
+      lineupOffsetY,
   }
+}
+
+const characterImageAdjustments: Record<
+  SceneCharacterId,
+  {
+    scale: number
+    offsetX: string
+    offsetY: string
+  }
+> = {
+  A: {
+    scale: 1,
+    offsetX: '0%',
+    offsetY: '0%',
+  },
+  B: {
+    scale: 1,
+    offsetX: '0%',
+    offsetY: '0%',
+  },
+  C: {
+    scale: 1,
+    offsetX: '0%',
+    offsetY: '0%',
+  },
+  D: {
+    scale: 1,
+    offsetX: '0%',
+    offsetY: '0%',
+  },
+  INSTRUCTOR: {
+    scale: 1,
+    offsetX: '0%',
+    offsetY: '0%',
+  },
 }
 </script>
 
@@ -177,7 +227,7 @@ const characterStyle = (
 }
 
 .character-layer--4 .character {
-  height: 76%;
+  height: 82%;
 }
 
 .character--far-left {
@@ -222,6 +272,15 @@ const characterStyle = (
   height: 100%;
   max-width: none;
   user-select: none;
+
+  transform:
+    translate(
+      var(--character-image-offset-x, 0%),
+      var(--character-image-offset-y, 0%)
+    )
+    scale(var(--character-image-scale, 1));
+
+  transform-origin: bottom center;
 }
 
 .character__fallback {

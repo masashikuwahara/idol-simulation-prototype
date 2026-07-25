@@ -129,6 +129,7 @@ useHead({
       <p class="version">
         Prototype v0.1
       </p>
+      Developed by HINABASEPLUS
     </section>
   </main>
 </template>

@@ -17,8 +17,8 @@ export const gameAssetConfig = {
    * 正式素材を配置するまではfalse。
    * falseの場合は仮の背景・立ち絵を表示する。
    */
-  backgroundsEnabled: false,
-  charactersEnabled: false,
+  backgroundsEnabled: true,
+  charactersEnabled: true,
   audioEnabled: false,
 } as const
 
@@ -113,10 +113,14 @@ export const getCharacterSpritePath = (
     ].join('/')
   }
 
+  // 現在はnormal立ち絵だけを用意しているため、
+  // シナリオ上の表情指定に関係なく通常立ち絵を使用する。
+  const availableExpression = 'normal'
+
   return [
     `/game/images/characters/${id}`,
     outfit,
-    `chr_${id}_${outfit}_${pose}_${character.expression}_v01.webp`,
+    `chr_${id}_${outfit}_${pose}_${availableExpression}_v01.webp`,
   ].join('/')
 }
 
