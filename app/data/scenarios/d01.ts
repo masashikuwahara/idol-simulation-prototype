@@ -132,7 +132,7 @@ export const d01IntroLines: D01DialogueLine[] = [
       {
         id: 'A',
         position: 'far-left',
-        expression: 'soft',
+        expression: 'normal',
       },
       {
         id: 'B',
@@ -142,7 +142,7 @@ export const d01IntroLines: D01DialogueLine[] = [
       {
         id: 'C',
         position: 'right',
-        expression: 'soft',
+        expression: 'normal',
       },
       {
         id: 'D',
@@ -363,7 +363,7 @@ export const d01Choices: D01Choice[] = [
         text: '合っている。その感覚を忘れないように。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'surprised',
+        expression: 'normal',
       },
       {
         speaker: 'ナレーション',
@@ -404,7 +404,7 @@ export const d01Choices: D01Choice[] = [
         text: '納得するまでやってみるといい。ただし、無理はするな。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'surprised',
+        expression: 'normal',
         transition: 'fade',
       },
       {
@@ -412,7 +412,7 @@ export const d01Choices: D01Choice[] = [
         text: '……帰らないんですか。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'surprised',
+        expression: 'normal',
       },
       {
         speaker: '担当マネージャー',
@@ -433,7 +433,7 @@ export const d01Choices: D01Choice[] = [
         text: 'そう言いながらも、Dはあなたを追い出そうとはしなかった。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'soft',
+        expression: 'normal',
       },
       {
         speaker: 'ナレーション',
@@ -447,14 +447,14 @@ export const d01Choices: D01Choice[] = [
         text: '……次は、最初から見てください。今みたいに、途中からじゃなくて。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'soft',
+        expression: 'normal',
       },
       {
         speaker: '担当マネージャー',
         text: '分かった。次は最初から見る。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'soft',
+        expression: 'normal',
       },
     ],
     effectLabels: [
@@ -488,7 +488,7 @@ export const d01Choices: D01Choice[] = [
         text: '今日は終わりにしよう。その代わり、明日は君のための時間を作る。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'surprised',
+        expression: 'normal',
         transition: 'fade',
       },
       {
@@ -517,14 +517,14 @@ export const d01Choices: D01Choice[] = [
         text: 'それでも、必要だと思った。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'surprised',
+        expression: 'normal',
       },
       {
         speaker: 'ナレーション',
         text: 'Dは反論しかけたが、しばらく黙った後、音楽を止めて荷物を片付け始めた。',
         background: 'bg_lesson_room_night',
         character: 'D',
-        expression: 'soft',
+        expression: 'normal',
       },
       {
         speaker: 'D',
@@ -539,7 +539,7 @@ export const d01Choices: D01Choice[] = [
         text: '約束する。',
         background: 'bg_lesson_room_entrance_night',
         character: 'D',
-        expression: 'soft',
+        expression: 'normal',
       },
     ],
     effectLabels: [

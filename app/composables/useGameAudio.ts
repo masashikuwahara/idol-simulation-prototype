@@ -84,10 +84,15 @@ export const useGameAudio = () => {
       return
     }
 
+    const bgmAsset = bgmAssets[bgmId]
+
     audio.pause()
     audio.currentTime = 0
-    audio.src = bgmAssets[bgmId]
-    audio.volume = isMuted.value ? 0 : 0.42
+    audio.src = bgmAsset.src
+    audio.loop = bgmAsset.loop
+    audio.volume = isMuted.value
+      ? 0
+      : bgmAsset.volume
 
     try {
       await audio.play()
@@ -129,10 +134,11 @@ export const useGameAudio = () => {
       return
     }
 
-    const audio = new Audio(sfxAssets[sfxId])
+    const sfxAsset = sfxAssets[sfxId]
+    const audio = new Audio(sfxAsset.src)
 
     audio.preload = 'auto'
-    audio.volume = 0.65
+    audio.volume = sfxAsset.volume
 
     activeSfxElements.add(audio)
 
@@ -184,8 +190,22 @@ export const useGameAudio = () => {
   ): void => {
     isMuted.value = muted
 
-    if (bgmElement) {
-      bgmElement.volume = muted ? 0 : 0.42
+    if (bgmElement && currentBgmId.value) {
+      const bgmAsset =
+        bgmAssets[currentBgmId.value]
+
+      bgmElement.volume = muted
+        ? 0
+        : bgmAsset.volume
+    }
+
+    if (muted) {
+      activeSfxElements.forEach((audio) => {
+        audio.pause()
+        audio.currentTime = 0
+      })
+
+      activeSfxElements.clear()
     }
   }
 

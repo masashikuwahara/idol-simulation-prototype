@@ -1,4 +1,10 @@
 import type {
+  BackgroundAsset,
+  BgmAsset,
+  SfxAsset,
+} from '~~/types/assets'
+
+import type {
   BackgroundId,
   BgmId,
   SceneCharacter,
@@ -6,11 +12,17 @@ import type {
   SfxId,
 } from '~~/types/presentation'
 
-export type BackgroundAsset = {
-  src: string
-  focalPoint: string
-  fallbackLabel: string
-}
+// export type BackgroundAsset = {
+//   src: string
+//   focalPoint: string
+//   fallbackLabel: string
+// }
+
+export type {
+  BackgroundAsset,
+  BgmAsset,
+  SfxAsset,
+} from '~~/types/assets'
 
 export const gameAssetConfig = {
   /**
@@ -19,7 +31,7 @@ export const gameAssetConfig = {
    */
   backgroundsEnabled: true,
   charactersEnabled: true,
-  audioEnabled: false,
+  audioEnabled: true,
 } as const
 
 export const backgroundAssets: Record<
@@ -104,9 +116,21 @@ const availableCharacterExpressions: Partial<
     readonly SceneCharacter['expression'][]
   >
 > = {
-  A: ['normal'],
-  B: ['normal'],
-  C: ['normal'],
+  A: [
+    'normal',
+    'serious',
+    'soft',
+  ],
+  B: [
+    'normal',
+    'serious',
+    'soft',
+  ],
+  C: [
+    'normal',
+    'serious',
+    'soft',
+  ],
   D: [
     'normal',
     'serious',
@@ -151,23 +175,106 @@ export const getCharacterSpritePath = (
   ].join('/')
 }
 
-export const bgmAssets: Record<BgmId, string> = {
-  bgm_title: '/game/audio/bgm/bgm_title.mp3',
-  bgm_april_start: '/game/audio/bgm/bgm_april_start.mp3',
-  bgm_training: '/game/audio/bgm/bgm_training.mp3',
-  bgm_d01_night: '/game/audio/bgm/bgm_d01_night.mp3',
-  bgm_month_end: '/game/audio/bgm/bgm_month_end.mp3',
+export const bgmAssets: Record<BgmId, BgmAsset> = {
+  bgm_title: {
+    src: '/game/audio/bgm/bgm_title_v01.mp3',
+    volume: 0.35,
+    loop: true,
+    fadeInMs: 600,
+    fadeOutMs: 800,
+  },
+
+  bgm_april_start: {
+    src: '/game/audio/bgm/bgm_april_start_v01.mp3',
+    volume: 0.35,
+    loop: true,
+    fadeInMs: 600,
+    fadeOutMs: 800,
+  },
+
+  bgm_training: {
+    src: '/game/audio/bgm/bgm_training_v01.mp3',
+    volume: 0.34,
+    loop: true,
+    fadeInMs: 600,
+    fadeOutMs: 800,
+  },
+
+  bgm_d01_night: {
+    src: '/game/audio/bgm/bgm_d01_night_v01.mp3',
+    volume: 0.32,
+    loop: true,
+    fadeInMs: 800,
+    fadeOutMs: 800,
+  },
+
+  bgm_month_end: {
+    src: '/game/audio/bgm/bgm_month_end_v01.mp3',
+    volume: 0.35,
+    loop: true,
+    fadeInMs: 600,
+    fadeOutMs: 800,
+  },
 }
 
-export const sfxAssets: Record<SfxId, string> = {
-  se_ui_open: '/game/audio/sfx/se_ui_open.mp3',
-  se_ui_select: '/game/audio/sfx/se_ui_select.mp3',
-  se_ui_decide: '/game/audio/sfx/se_ui_decide.mp3',
-  se_door_open: '/game/audio/sfx/se_door_open.mp3',
-  se_door_close: '/game/audio/sfx/se_door_close.mp3',
-  se_footsteps: '/game/audio/sfx/se_footsteps.mp3',
-  se_training_step: '/game/audio/sfx/se_training_step.mp3',
-  se_training_end: '/game/audio/sfx/se_training_end.mp3',
-  se_applause_small: '/game/audio/sfx/se_applause_small.mp3',
-  se_result: '/game/audio/sfx/se_result.mp3',
+export const sfxAssets: Record<SfxId, SfxAsset> = {
+  se_ui_open: {
+    src: '/game/audio/sfx/se_ui_open_v01.wav',
+    volume: 0.42,
+    maxInstances: 1,
+  },
+
+  se_ui_select: {
+    src: '/game/audio/sfx/se_ui_select_v01.wav',
+    volume: 0.42,
+    maxInstances: 1,
+  },
+
+  se_ui_decide: {
+    src: '/game/audio/sfx/se_ui_decide_v01.wav',
+    volume: 0.48,
+    maxInstances: 1,
+  },
+
+  se_door_open: {
+    src: '/game/audio/sfx/se_door_open_v01.wav',
+    volume: 0.55,
+    maxInstances: 1,
+  },
+
+  se_door_close: {
+    src: '/game/audio/sfx/se_door_close_v01.wav',
+    volume: 0.55,
+    maxInstances: 1,
+  },
+
+  se_footsteps: {
+    src: '/game/audio/sfx/se_footsteps_v01.wav',
+    volume: 0.48,
+    maxInstances: 1,
+  },
+
+  se_training_step: {
+    src: '/game/audio/sfx/se_training_step_v01.wav',
+    volume: 0.5,
+    maxInstances: 1,
+  },
+
+  se_training_end: {
+    src: '/game/audio/sfx/se_training_end_v01.wav',
+    volume: 0.5,
+    maxInstances: 1,
+  },
+
+  se_applause_small: {
+    src: '/game/audio/sfx/se_applause_small_v01.wav',
+    volume: 0.52,
+    maxInstances: 1,
+  },
+
+  se_result: {
+    src: '/game/audio/sfx/se_result_v01.wav',
+    volume: 0.52,
+    maxInstances: 1,
+  },
 }
