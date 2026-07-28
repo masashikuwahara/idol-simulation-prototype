@@ -97,6 +97,22 @@ const resetTrainingTest = () => {
 const continueToD01 = () => {
   gameStore.confirmTrainingResult()
 }
+
+const { playSfx } = useGameAudio()
+
+const selectAction = (
+  actionId: TrainingActionId,
+): void => {
+  selectedActionId.value = actionId
+  playSfx('se_ui_select')
+}
+
+const selectMember = (
+  memberId: MemberId,
+): void => {
+  selectedMemberId.value = memberId
+  playSfx('se_ui_select')
+}
 </script>
 
 <template>
@@ -127,7 +143,7 @@ const continueToD01 = () => {
             'action-card-selected':
               selectedActionId === action.id,
           }"
-          @click="selectedActionId = action.id"
+          @click="selectAction(action.id)"
         >
           <strong>{{ action.name }}</strong>
 
@@ -172,7 +188,7 @@ const continueToD01 = () => {
                 'target-button-selected':
                   selectedMemberId === memberId,
               }"
-              @click="selectedMemberId = memberId"
+              @click="selectMember(memberId)"
             >
               <strong>メンバー{{ memberId }}</strong>
 

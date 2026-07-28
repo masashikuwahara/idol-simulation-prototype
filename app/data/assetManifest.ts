@@ -219,26 +219,26 @@ export const bgmAssets: Record<BgmId, BgmAsset> = {
 
 export const sfxAssets: Record<SfxId, SfxAsset> = {
   se_ui_open: {
-    src: '/game/audio/sfx/se_ui_open_v01.wav',
+    src: '/game/audio/sfx/se_ui_open_v01.mp3',
     volume: 0.42,
     maxInstances: 1,
   },
 
   se_ui_select: {
-    src: '/game/audio/sfx/se_ui_select_v01.wav',
-    volume: 0.42,
+    src: '/game/audio/sfx/se_ui_select_v01.mp3',
+    volume: 0.80,
     maxInstances: 1,
   },
 
   se_ui_decide: {
-    src: '/game/audio/sfx/se_ui_decide_v01.wav',
-    volume: 0.48,
+    src: '/game/audio/sfx/se_ui_decide_v01.mp3',
+    volume: 0.80,
     maxInstances: 1,
   },
 
   se_door_open: {
-    src: '/game/audio/sfx/se_door_open_v01.wav',
-    volume: 0.55,
+    src: '/game/audio/sfx/se_door_open_v01.mp3',
+    volume: 0.75,
     maxInstances: 1,
   },
 
@@ -250,13 +250,13 @@ export const sfxAssets: Record<SfxId, SfxAsset> = {
 
   se_footsteps: {
     src: '/game/audio/sfx/se_footsteps_v01.wav',
-    volume: 0.48,
+    volume: 0.95,
     maxInstances: 1,
   },
 
   se_training_step: {
     src: '/game/audio/sfx/se_training_step_v01.wav',
-    volume: 0.5,
+    volume: 0.95,
     maxInstances: 1,
   },
 
@@ -267,13 +267,13 @@ export const sfxAssets: Record<SfxId, SfxAsset> = {
   },
 
   se_applause_small: {
-    src: '/game/audio/sfx/se_applause_small_v01.wav',
+    src: '/game/audio/sfx/se_applause_small_v01.mp3',
     volume: 0.52,
     maxInstances: 1,
   },
 
   se_result: {
-    src: '/game/audio/sfx/se_result_v01.wav',
+    src: '/game/audio/sfx/se_result_v01.mp3',
     volume: 0.52,
     maxInstances: 1,
   },
