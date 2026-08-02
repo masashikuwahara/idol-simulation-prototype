@@ -1,0 +1,15 @@
+public/game/audio/
+├─ bgm/
+│  ├─ bgm_april_start_v01.mp3
+│  ├─ bgm_training_v01.mp3
+│  └─ bgm_d01_night_v01.mp3
+└─ sfx/
+   ├─ se_footsteps_v01.wav
+   ├─ se_door_open_v01.wav
+   ├─ se_training_step_v01.wav
+   ├─ se_training_end_v01.wav
+   ├─ se_choice_confirm_v01.wav
+   └─ se_result_display_v01.wav
+
+
+A AM7 A7 F#m
