@@ -5,15 +5,8 @@ const startEvaluation = () => {
   gameStore.runMonthlyEvaluation()
 }
 
-const continueToResult = async () => {
-  const confirmed =
-    gameStore.confirmMonthlyResult()
-
-  if (!confirmed) {
-    return
-  }
-
-  await navigateTo('/result')
+const continueToEpilogue = () => {
+  gameStore.confirmMonthlyResult()
 }
 </script>
 
@@ -276,9 +269,9 @@ const continueToResult = async () => {
         <button
           type="button"
           class="primary-button"
-          @click="continueToResult"
+          @click="continueToEpilogue"
         >
-          4月の結果を見る
+          発表後へ進む
         </button>
       </div>
     </section>

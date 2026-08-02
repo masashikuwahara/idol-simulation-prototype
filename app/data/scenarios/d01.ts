@@ -4,7 +4,6 @@ import type {
 } from '~/types/event'
 
 import {
-  createFourMemberLineup,
   createSoloCharacter,
 } from '~/utils/sceneCharacters'
 

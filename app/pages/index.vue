@@ -106,6 +106,7 @@ const continueGame = async () => {
 
     if (
       gameStore.flags.monthlyResultConfirmed
+      && gameStore.flags.monthEndEpilogueCompleted
       && gameStore.monthlyEvaluationResult
     ) {
       await navigateTo('/result')
@@ -252,8 +253,8 @@ useHead({
             ? '音をオンにする'
             : '音をミュートする'
         "
-        @mouseenter="playSelectSound"
-        @focus="playSelectSound"
+        @mouseenter="playSelectSound()"
+        @focus="playSelectSound()"
         @click="toggleAudio"
       >
         <!-- 音あり -->

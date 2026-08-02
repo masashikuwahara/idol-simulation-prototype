@@ -1,7 +1,11 @@
 import { trainingActions } from '~/data/actions'
 import { createInitialMembers } from '~/data/members'
 import { firstPolicies } from '~/data/policies'
-import { chapter01Intro } from '~/data/scenarios/chapter01'
+import {
+  chapter01Intro,
+  chapter01MonthEndIntro,
+  chapter01MonthEndEpilogue,
+} from '~/data/scenarios/chapter01'
 import {
   d01Choices,
   d01IntroLines,
@@ -138,6 +142,12 @@ export const useGameStore = defineStore('game', {
 
     currentSceneId: 'chapter01_intro',
 
+    monthEndIntroSceneId:
+      'chapter01_month_end_intro_01',
+    
+    monthEndEpilogueSceneId:
+      'chapter01_month_end_epilogue_01',
+
     members: createInitialMembers(),
 
     unit: createInitialUnitStats(),
@@ -170,9 +180,10 @@ export const useGameStore = defineStore('game', {
       d01IntroCompleted: false,
       d01Completed: false,
       d01ResultConfirmed: false,
+      monthEndIntroCompleted: false,
       monthlyEvaluationCompleted: false,
       monthlyResultConfirmed: false,
-      d01ResultDialogueCompleted: false,
+      monthEndEpilogueCompleted: false,
     },
   }),
 
@@ -185,6 +196,18 @@ export const useGameStore = defineStore('game', {
 
     currentD01Line: state => {
       return d01IntroLines[state.d01SceneIndex] ?? null
+    },
+
+    currentMonthEndIntroLine: state => {
+      return chapter01MonthEndIntro[
+        state.monthEndIntroSceneId
+      ] ?? null
+    },
+
+    currentMonthEndEpilogueLine: state => {
+      return chapter01MonthEndEpilogue[
+        state.monthEndEpilogueSceneId
+      ] ?? null
     },
 
     currentD01ResultLine: state => {
@@ -294,6 +317,85 @@ export const useGameStore = defineStore('game', {
       }
 
       this.d01ResultSceneIndex += 1
+    },
+
+    advanceMonthEndIntro() {
+      if (
+        !this.flags.d01ResultConfirmed
+        || this.flags.monthEndIntroCompleted
+      ) {
+        return
+      }
+
+      const currentLine =
+        chapter01MonthEndIntro[
+          this.monthEndIntroSceneId
+        ]
+
+      if (!currentLine) {
+        console.error(
+          '月末導入シーンが見つかりません:',
+          this.monthEndIntroSceneId,
+        )
+
+        this.monthEndIntroSceneId =
+          'chapter01_month_end_intro_01'
+
+        return
+      }
+
+      const nextId = currentLine.nextId
+
+      if (!nextId) {
+        this.flags.monthEndIntroCompleted = true
+        return
+      }
+
+      const nextLine =
+        chapter01MonthEndIntro[nextId]
+
+      if (!nextLine) {
+        console.error(
+          '月末導入の遷移先が見つかりません:',
+          nextId,
+        )
+
+        // 空白画面で停止させず、月末評価へ進めます。
+        this.flags.monthEndIntroCompleted = false
+        return
+      }
+
+      this.monthEndIntroSceneId = nextId
+    },
+
+    advanceMonthEndEpilogue(): boolean {
+      if (
+        !this.flags.monthlyResultConfirmed
+        || this.flags.monthEndEpilogueCompleted
+      ) {
+        return false
+      }
+
+      const currentLine =
+        chapter01MonthEndEpilogue[
+          this.monthEndEpilogueSceneId
+        ]
+
+      if (!currentLine) {
+        this.flags.monthEndEpilogueCompleted = true
+        return true
+      }
+
+      if (currentLine.nextId) {
+        this.monthEndEpilogueSceneId =
+          currentLine.nextId
+
+        return false
+      }
+
+      this.flags.monthEndEpilogueCompleted = false
+
+      return true
     },
 
     executeD01Choice(
@@ -655,6 +757,12 @@ export const useGameStore = defineStore('game', {
       this.selectedD01ChoiceId = null
       this.monthlyEvaluationResult = null
 
+      this.monthEndIntroSceneId =
+        'chapter01_month_end_intro_01'
+
+      this.monthEndEpilogueSceneId =
+        'chapter01_month_end_epilogue_01'
+
       this.flags = {
         gameStarted: false,
         introCompleted: false,
@@ -663,10 +771,15 @@ export const useGameStore = defineStore('game', {
         trainingResultConfirmed: false,
         d01IntroCompleted: false,
         d01Completed: false,
+        d01ResultDialogueCompleted: false,
         d01ResultConfirmed: false,
+
+        monthEndIntroCompleted: false,
+
         monthlyEvaluationCompleted: false,
         monthlyResultConfirmed: false,
-        d01ResultDialogueCompleted: false,
+
+        monthEndEpilogueCompleted: false,
       }
     },
   },

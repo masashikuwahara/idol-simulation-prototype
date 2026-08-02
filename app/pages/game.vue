@@ -171,9 +171,21 @@ useHead({
         "
       />
 
+      <GameMonthEndIntroPanel
+        v-else-if="
+          !gameStore.flags.monthEndIntroCompleted
+        "
+      />
+
       <GameMonthlyEvaluationPanel
         v-else-if="
           !gameStore.flags.monthlyResultConfirmed
+        "
+      />
+
+      <GameMonthEndEpiloguePanel
+        v-else-if="
+          !gameStore.flags.monthEndEpilogueCompleted
         "
       />
     </div>

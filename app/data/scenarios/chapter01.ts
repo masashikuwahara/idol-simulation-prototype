@@ -275,3 +275,369 @@ export const chapter01Intro = {
   },
 
 } satisfies ScenarioMap
+
+export const chapter01MonthEndIntro = {
+  chapter01_month_end_intro_01: {
+    id: 'chapter01_month_end_intro_01',
+    speaker: 'ナレーション',
+    text: 'Dの居残り練習から、数日が過ぎた。',
+
+    background: 'bg_office_hallway_day',
+    character: 'NONE',
+    expression: 'normal',
+    characters: [],
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_02',
+  },
+
+  chapter01_month_end_intro_02: {
+    id: 'chapter01_month_end_intro_02',
+    speaker: 'ナレーション',
+    text: '四月最後のレッスンを終えた四人は、再び会議室へ集められていた。',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup(),
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_03',
+  },
+
+  chapter01_month_end_intro_03: {
+    id: 'chapter01_month_end_intro_03',
+    speaker: '企画責任者',
+    text: '今日は、四月の活動を確認するため、社内スタッフの前で短い発表をしてもらう。',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'normal',
+      C: 'normal',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_04',
+  },
+
+  chapter01_month_end_intro_04: {
+    id: 'chapter01_month_end_intro_04',
+    speaker: 'C',
+    text: '社内とはいえ、ちゃんとお客さんがいるんですね。急に緊張してまいりました。',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'normal',
+      C: 'soft',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_05',
+  },
+
+  chapter01_month_end_intro_05: {
+    id: 'chapter01_month_end_intro_05',
+    speaker: 'A',
+    text: '今まで練習してきたことを、できるだけ出せるようにしましょう。',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'normal',
+      C: 'normal',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_06',
+  },
+
+  chapter01_month_end_intro_06: {
+    id: 'chapter01_month_end_intro_06',
+    speaker: 'B',
+    text: '……拍手、もらえるかな。',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'normal',
+      B: 'normal',
+      C: 'normal',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_07',
+  },
+
+  chapter01_month_end_intro_07: {
+    id: 'chapter01_month_end_intro_07',
+    speaker: 'D',
+    text: '練習どおりやればいいだけです。……やります。',
+
+    background: 'bg_meeting_room_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'normal',
+      B: 'normal',
+      C: 'soft',
+      D: 'serious',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_intro_08',
+  },
+
+  chapter01_month_end_intro_08: {
+    id: 'chapter01_month_end_intro_08',
+    speaker: 'ナレーション',
+    text: '四月、月末。四人にとって初めての発表が、始まろうとしていた。',
+
+    background: 'bg_mini_stage_day',
+    character: 'NONE',
+    expression: 'normal',
+    characters: [],
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: null,
+  },
+} satisfies ScenarioMap
+
+export const chapter01MonthEndEpilogue = {
+  chapter01_month_end_epilogue_01: {
+    id: 'chapter01_month_end_epilogue_01',
+    speaker: 'ナレーション',
+    text: '発表と評価を終えた頃には、事務所の外はすっかり暗くなっていた。',
+
+    background: 'bg_office_night',
+    character: 'NONE',
+    expression: 'normal',
+    characters: [],
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_02',
+  },
+
+  chapter01_month_end_epilogue_02: {
+    id: 'chapter01_month_end_epilogue_02',
+    speaker: 'C',
+    text: 'ものすごく緊張しましたけど、終わってみると少し楽しかったですね。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'normal',
+      B: 'normal',
+      C: 'soft',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_03',
+  },
+
+  chapter01_month_end_epilogue_03: {
+    id: 'chapter01_month_end_epilogue_03',
+    speaker: 'A',
+    text: 'まだ課題はあります。でも、四人で最後までできました。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'soft',
+      B: 'normal',
+      C: 'normal',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_04',
+  },
+
+  chapter01_month_end_epilogue_04: {
+    id: 'chapter01_month_end_epilogue_04',
+    speaker: 'B',
+    text: '……拍手、思っていたより近かった。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'normal',
+      B: 'soft',
+      C: 'normal',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_05',
+  },
+
+  chapter01_month_end_epilogue_05: {
+    id: 'chapter01_month_end_epilogue_05',
+    speaker: 'D',
+    text: '次は、もっとちゃんとできます。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'normal',
+      B: 'normal',
+      C: 'normal',
+      D: 'serious',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_06',
+  },
+
+  chapter01_month_end_epilogue_06: {
+    id: 'chapter01_month_end_epilogue_06',
+    speaker: 'C',
+    text: 'では来月は、もっと大きな拍手を目指しましょう。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'normal',
+      B: 'normal',
+      C: 'soft',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_07',
+  },
+
+  chapter01_month_end_epilogue_07: {
+    id: 'chapter01_month_end_epilogue_07',
+    speaker: 'D',
+    text: '急に話を大きくしないでください。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'soft',
+      B: 'soft',
+      C: 'soft',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_08',
+  },
+
+  chapter01_month_end_epilogue_08: {
+    id: 'chapter01_month_end_epilogue_08',
+    speaker: 'ナレーション',
+    text: 'こうして、四人の最初の一か月が終わった。',
+
+    background: 'bg_office_night',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup(),
+
+    transition: 'none',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_month_end_epilogue_09',
+  },
+
+  chapter01_month_end_epilogue_09: {
+    id: 'chapter01_month_end_epilogue_09',
+    speaker: 'ナレーション',
+    text: 'まだ同じ場所に立っただけ。それでも四人は、昨日までとは少し違っていた。',
+
+    background: 'bg_office_night',
+    character: 'NONE',
+    expression: 'normal',
+    characters: [],
+
+    transition: 'fade',
+    bgm: 'bgm_april_start',
+    uiMode: 'narration',
+    effect: 'none',
+
+    // ここで4月終了、END、または結果画面終了処理へ移ります。
+    nextId: null,
+  },
+} satisfies ScenarioMap

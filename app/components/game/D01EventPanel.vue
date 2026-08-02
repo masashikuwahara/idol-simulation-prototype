@@ -92,7 +92,7 @@ const decideChoice = () => {
   )
 }
 
-const continueToMonthlyEvent = () => {
+const continueToMonthEndIntro = () => {
   gameStore.confirmD01Result()
 }
 </script>
@@ -274,9 +274,9 @@ const continueToMonthlyEvent = () => {
       <button
         type="button"
         class="decide-button"
-        @click="continueToMonthlyEvent"
+        @click="continueToMonthEndIntro"
       >
-        月末イベントへ進む
+        数日後へ進む
       </button>
     </section>
   </section>
