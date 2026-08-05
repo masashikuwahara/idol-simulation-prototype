@@ -1,7 +1,49 @@
 <script setup lang="ts">
 const gameStore = useGameStore()
+const currentPerformanceLine = computed(() => {
+  return gameStore.currentMonthlyPerformanceLine
+})
+
+const isLastPerformanceLine = computed(() => {
+  return currentPerformanceLine.value?.nextId === null
+})
 
 const startEvaluation = () => {
+  gameStore.startMonthlyPerformance()
+}
+
+const advancePerformance = () => {
+  const completed =
+    gameStore.advanceMonthlyPerformance()
+
+  if (!completed) {
+    return
+  }
+
+  const evaluated =
+    gameStore.runMonthlyEvaluation()
+
+  if (!evaluated) {
+    console.error(
+      '月末評価を実行できませんでした。',
+      {
+        monthEndIntroCompleted:
+          gameStore.flags.monthEndIntroCompleted,
+
+        monthlyPerformanceStarted:
+          gameStore.flags.monthlyPerformanceStarted,
+
+        monthlyPerformanceCompleted:
+          gameStore.flags.monthlyPerformanceCompleted,
+
+        monthlyEvaluationCompleted:
+          gameStore.flags.monthlyEvaluationCompleted,
+      },
+    )
+  }
+}
+
+const retryEvaluation = () => {
   gameStore.runMonthlyEvaluation()
 }
 
@@ -20,7 +62,7 @@ const continueToEpilogue = () => {
 
     <section
       v-if="
-        !gameStore.flags.monthlyEvaluationCompleted
+        !gameStore.flags.monthlyPerformanceStarted
       "
       class="evaluation-intro"
     >
@@ -78,9 +120,48 @@ const continueToEpilogue = () => {
         </button>
       </div>
     </section>
+    
+    <!-- 2. ミニ発表会話 -->
+    <GameDialogueScene
+      v-else-if="
+        gameStore.flags.monthlyPerformanceStarted
+        && !gameStore.flags.monthlyPerformanceCompleted
+        && currentPerformanceLine
+      "
+      :line="currentPerformanceLine"
+      :line-key="
+        `monthly-performance-${gameStore.monthlyPerformanceSceneId}`
+      "
+    >
+      <div class="dialogue-box">
+        <p class="speaker-name">
+          {{ currentPerformanceLine.speaker }}
+        </p>
 
+        <p class="dialogue-text">
+          {{ currentPerformanceLine.text }}
+        </p>
+
+        <button
+          type="button"
+          class="next-button"
+          @click="advancePerformance"
+        >
+          {{
+            isLastPerformanceLine
+              ? '結果を確認する'
+              : '次へ'
+          }}
+        </button>
+      </div>
+    </GameDialogueScene>
+
+    <!-- 3. 評価結果 -->
     <section
-      v-else-if="gameStore.monthlyEvaluationResult"
+      v-else-if="
+        gameStore.flags.monthlyEvaluationCompleted
+        && gameStore.monthlyEvaluationResult
+      "
       class="evaluation-result"
     >
       <div class="grade-area">
@@ -274,6 +355,23 @@ const continueToEpilogue = () => {
           発表後へ進む
         </button>
       </div>
+    </section>
+    <!-- 4. 評価生成失敗時 -->
+    <section
+      v-else
+      class="evaluation-fallback"
+    >
+      <p>
+        評価結果を生成できませんでした。
+      </p>
+
+      <button
+        type="button"
+        class="primary-button"
+        @click="retryEvaluation"
+      >
+        評価を再計算する
+      </button>
     </section>
   </section>
 </template>
@@ -497,6 +595,46 @@ const continueToEpilogue = () => {
 
 .reason-section li + li {
   margin-top: 9px;
+}
+
+.dialogue-box {
+  position: relative;
+  min-height: 190px;
+  padding: 26px 28px 70px;
+  background: rgba(26, 34, 47, 0.97);
+  border-top: 1px solid #627189;
+}
+
+.speaker-name {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #202938;
+  background: #dce5f2;
+  border-radius: 4px;
+}
+
+.dialogue-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.next-button {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  min-width: 120px;
+  padding: 11px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #202938;
+  cursor: pointer;
+  background: #dce5f2;
+  border: 0;
+  border-radius: 5px;
 }
 
 @media (max-width: 760px) {

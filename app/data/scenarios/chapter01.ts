@@ -447,6 +447,147 @@ export const chapter01MonthEndIntro = {
   },
 } satisfies ScenarioMap
 
+export const chapter01MonthlyPerformance = {
+  chapter01_monthly_performance_01: {
+    id: 'chapter01_monthly_performance_01',
+    speaker: 'ナレーション',
+    text: '四人は、社内スタッフが見守る小さなステージへ並んだ。',
+
+    background: 'bg_mini_stage_day',
+    character: 'ALL',
+    expression: 'serious',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'serious',
+      C: 'serious',
+      D: 'serious',
+    }),
+
+    transition: 'fade',
+    bgm: 'bgm_training',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_monthly_performance_02',
+  },
+
+  chapter01_monthly_performance_02: {
+    id: 'chapter01_monthly_performance_02',
+    speaker: 'A',
+    text: 'よろしくお願いします。',
+
+    background: 'bg_mini_stage_day',
+    character: 'ALL',
+    expression: 'serious',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'serious',
+      C: 'serious',
+      D: 'serious',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_training',
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: 'chapter01_monthly_performance_03',
+  },
+
+  chapter01_monthly_performance_03: {
+    id: 'chapter01_monthly_performance_03',
+    speaker: 'ナレーション',
+    text: '音楽が始まる。四人は、これまで繰り返してきた動きを一つずつつないでいった。',
+
+    background: 'bg_mini_stage_day',
+    character: 'ALL',
+    expression: 'serious',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'serious',
+      C: 'serious',
+      D: 'serious',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_training',
+    uiMode: 'narration',
+    effect: 'small-zoom',
+
+    nextId: 'chapter01_monthly_performance_04',
+  },
+
+  chapter01_monthly_performance_04: {
+    id: 'chapter01_monthly_performance_04',
+    speaker: 'ナレーション',
+    text: 'まだ動きには固さがあり、呼吸も完全にはそろっていない。それでも、誰も途中で止まらなかった。',
+
+    background: 'bg_mini_stage_day',
+    character: 'ALL',
+    expression: 'serious',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'serious',
+      C: 'serious',
+      D: 'serious',
+    }),
+
+    transition: 'none',
+    bgm: 'bgm_training',
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_monthly_performance_05',
+  },
+
+  chapter01_monthly_performance_05: {
+    id: 'chapter01_monthly_performance_05',
+    speaker: 'ナレーション',
+    text: '最後の動きを終える。短い静寂の後、社内スタッフから控えめな拍手が送られた。',
+
+    background: 'bg_mini_stage_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'soft',
+      B: 'normal',
+      C: 'soft',
+      D: 'normal',
+    }),
+
+    transition: 'none',
+    bgm: null,
+    sfx: ['se_applause_small'],
+    uiMode: 'narration',
+    effect: 'none',
+
+    nextId: 'chapter01_monthly_performance_06',
+  },
+
+  chapter01_monthly_performance_06: {
+    id: 'chapter01_monthly_performance_06',
+    speaker: '企画責任者',
+    text: '発表は以上だ。それでは、四月の活動を評価する。今月の結果は――',
+
+    background: 'bg_mini_stage_day',
+    character: 'ALL',
+    expression: 'normal',
+    characters: createFourMemberLineup({
+      A: 'serious',
+      B: 'serious',
+      C: 'serious',
+      D: 'serious',
+    }),
+
+    transition: 'fade',
+    bgm: null,
+    uiMode: 'dialogue',
+    effect: 'none',
+
+    nextId: null,
+  },
+} satisfies ScenarioMap
+
 export const chapter01MonthEndEpilogue = {
   chapter01_month_end_epilogue_01: {
     id: 'chapter01_month_end_epilogue_01',

@@ -4,6 +4,7 @@ import { firstPolicies } from '~/data/policies'
 import {
   chapter01Intro,
   chapter01MonthEndIntro,
+  chapter01MonthlyPerformance,
   chapter01MonthEndEpilogue,
 } from '~/data/scenarios/chapter01'
 import {
@@ -145,6 +146,9 @@ export const useGameStore = defineStore('game', {
     monthEndIntroSceneId:
       'chapter01_month_end_intro_01',
     
+    monthlyPerformanceSceneId:
+      'chapter01_monthly_performance_01',
+    
     monthEndEpilogueSceneId:
       'chapter01_month_end_epilogue_01',
 
@@ -181,6 +185,8 @@ export const useGameStore = defineStore('game', {
       d01Completed: false,
       d01ResultConfirmed: false,
       monthEndIntroCompleted: false,
+      monthlyPerformanceStarted: false,
+      monthlyPerformanceCompleted: false,
       monthlyEvaluationCompleted: false,
       monthlyResultConfirmed: false,
       monthEndEpilogueCompleted: false,
@@ -201,6 +207,12 @@ export const useGameStore = defineStore('game', {
     currentMonthEndIntroLine: state => {
       return chapter01MonthEndIntro[
         state.monthEndIntroSceneId
+      ] ?? null
+    },
+
+    currentMonthlyPerformanceLine: state => {
+      return chapter01MonthlyPerformance[
+        state.monthlyPerformanceSceneId
       ] ?? null
     },
 
@@ -472,12 +484,13 @@ export const useGameStore = defineStore('game', {
     },
 
     runMonthlyEvaluation(): boolean {
-      if (
-        !this.flags.d01ResultConfirmed
-        || this.flags.monthlyEvaluationCompleted
-      ) {
-        return false
-      }
+        if (
+          !this.flags.monthEndIntroCompleted
+          || !this.flags.monthlyPerformanceCompleted
+          || this.flags.monthlyEvaluationCompleted
+        ) {
+          return false
+        }
 
       const baseResult = calculateMonthlyEvaluation(
         Object.values(this.members),
@@ -510,6 +523,67 @@ export const useGameStore = defineStore('game', {
       )
 
       this.flags.monthlyEvaluationCompleted = true
+
+      return true
+    },
+
+    startMonthlyPerformance(): boolean {
+      if (
+        !this.flags.monthEndIntroCompleted
+        || this.flags.monthlyPerformanceStarted
+        || this.flags.monthlyEvaluationCompleted
+      ) {
+        return false
+      }
+
+      this.flags.monthlyPerformanceStarted = true
+
+      return true
+    },
+
+    advanceMonthlyPerformance(): boolean {
+      if (
+        !this.flags.monthlyPerformanceStarted
+        || this.flags.monthlyPerformanceCompleted
+      ) {
+        return false
+      }
+
+      const currentLine =
+        chapter01MonthlyPerformance[
+          this.monthlyPerformanceSceneId
+        ]
+
+      if (!currentLine) {
+        console.error(
+          '月末発表シーンが見つかりません:',
+          this.monthlyPerformanceSceneId,
+        )
+
+        return false
+      }
+
+      const nextId = currentLine.nextId
+
+      if (nextId) {
+        const nextLine =
+          chapter01MonthlyPerformance[nextId]
+
+        if (!nextLine) {
+          console.error(
+            '月末発表の遷移先が見つかりません:',
+            nextId,
+          )
+
+          return false
+        }
+
+        this.monthlyPerformanceSceneId = nextId
+
+        return false
+      }
+
+      this.flags.monthlyPerformanceCompleted = true
 
       return true
     },
@@ -739,6 +813,12 @@ export const useGameStore = defineStore('game', {
     resetGame() {
       this.currentMonth = 4
       this.currentSceneId = 'chapter01_intro'
+
+      this.monthlyPerformanceSceneId =
+        'chapter01_monthly_performance_01'
+
+      this.flags.monthlyPerformanceStarted = false
+      this.flags.monthlyPerformanceCompleted = false
 
       this.members = createInitialMembers()
       this.unit = createInitialUnitStats()
