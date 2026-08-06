@@ -267,7 +267,7 @@ export const sfxAssets: Record<SfxId, SfxAsset> = {
   },
 
   se_applause_small: {
-    src: '/game/audio/sfx/se_applause_small_v01.mp3',
+    src: '/game/audio/sfx/se_applause_small_v01.wav',
     volume: 0.52,
     maxInstances: 1,
   },
