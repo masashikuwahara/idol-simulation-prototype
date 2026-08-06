@@ -389,6 +389,16 @@ useHead({
               セーブデータを削除
             </button>
           </div>
+          <div class="guide-link-area">
+            <NuxtLink
+              to="/how-to"
+              class="how-to-link"
+              @mouseenter="playSelectSound()"
+              @focus="playSelectSound()"
+            >
+              遊び方
+            </NuxtLink>
+          </div>
         </div>
       </section>
 
@@ -777,6 +787,34 @@ useHead({
 .menu-button:focus-visible,
 .delete-save-button:focus-visible,
 .audio-button:focus-visible {
+  outline:
+    3px solid
+    rgba(255, 224, 158, 0.95);
+  outline-offset: 3px;
+}
+
+.guide-link-area {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.how-to-link {
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 12px;
+  color:
+    rgba(255, 255, 255, 0.76);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition:
+    color 160ms ease;
+}
+
+.how-to-link:hover {
+  color: #ffffff;
+}
+
+.how-to-link:focus-visible {
   outline:
     3px solid
     rgba(255, 224, 158, 0.95);
