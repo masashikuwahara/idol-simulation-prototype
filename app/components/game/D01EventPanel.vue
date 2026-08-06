@@ -82,6 +82,33 @@ const advanceDialogue = () => {
   gameStore.advanceD01Dialogue()
 }
 
+  gameStore.executeD01Choice(
+    selectedChoiceId.value,
+  )
+
+const continueToMonthEndIntro = () => {
+  playDecisionSound()
+  gameStore.confirmD01Result()
+}
+
+const {
+  playSelectSound,
+  playDecisionSound,
+} = useGameUiSound()
+
+const selectChoice = (
+  choiceId: D01ChoiceId,
+) => {
+  if (
+    selectedChoiceId.value === choiceId
+  ) {
+    return
+  }
+
+  playSelectSound()
+  selectedChoiceId.value = choiceId
+}
+
 const decideChoice = () => {
   if (!selectedChoiceId.value) {
     return
@@ -90,10 +117,6 @@ const decideChoice = () => {
   gameStore.executeD01Choice(
     selectedChoiceId.value,
   )
-}
-
-const continueToMonthEndIntro = () => {
-  gameStore.confirmD01Result()
 }
 </script>
 
@@ -160,7 +183,7 @@ const continueToMonthEndIntro = () => {
             'choice-card-selected':
               selectedChoiceId === choice.id,
           }"
-          @click="selectedChoiceId = choice.id"
+          @click="selectChoice(choice.id)"
         >
           <strong>{{ choice.label }}</strong>
 

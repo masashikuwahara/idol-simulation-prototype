@@ -9,7 +9,14 @@ const isLastPerformanceLine = computed(() => {
 })
 
 const startEvaluation = () => {
-  gameStore.startMonthlyPerformance()
+  const started =
+    gameStore.startMonthlyPerformance()
+
+  if (!started) {
+    return
+  }
+
+  playDecisionSound()
 }
 
 const advancePerformance = () => {
@@ -19,6 +26,8 @@ const advancePerformance = () => {
   if (!completed) {
     return
   }
+
+  gameStore.runMonthlyEvaluation()
 
   const evaluated =
     gameStore.runMonthlyEvaluation()
@@ -47,8 +56,44 @@ const retryEvaluation = () => {
   gameStore.runMonthlyEvaluation()
 }
 
+const {
+  playDecisionSound,
+} = useGameUiSound()
+
 const continueToEpilogue = () => {
-  gameStore.confirmMonthlyResult()
+  const confirmed =
+    gameStore.confirmMonthlyResult()
+
+  if (!confirmed) {
+    return
+  }
+
+  playDecisionSound()
+}
+
+const selectTrainingAction = (
+  actionId: TrainingActionId,
+) => {
+  if (
+    selectedActionId.value === actionId
+  ) {
+    return
+  }
+
+  playSelectSound()
+  selectedActionId.value = actionId
+}
+
+const executeTrainingAction = () => {
+  if (!selectedActionId.value) {
+    return
+  }
+
+  playDecisionSound()
+
+  gameStore.executeTrainingAction(
+    selectedActionId.value,
+  )
 }
 </script>
 
